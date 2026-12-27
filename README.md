@@ -4,7 +4,15 @@ ZedBoard'un 128x32 OLED ekranında yaşayan çöp adamlar. Puan yok, amaç yok: 
 
 Fizik motoru yazılım değil, **FPGA devresi**: her milisaniyede her adamın 11 noktasını hareket ettirir, 18 eklem bağını çözer, adam-adam ve duvar çarpışmalarını hesaplar. ARM işlemci yalnızca tuşlara bakar, sahneyi kurar ve ekrana çizer. İşletim sistemi yok.
 
-> **Durum:** Fizik devresi simülasyonda C modeliyle bit-bit aynı, program QEMU'da çalışıyor. **Gerçek kartta henüz test edilmedi.**
+> **Durum:** Gerçek ZedBoard'da (Rev F) çalışıyor.
+
+## Gerçek kartta
+
+![Çöp adamlar merdivenin üstünde ve basamaklarında](docs/kart-merdiven-2.jpg)
+
+![Çöp adamlar merdivenin dibine yığılmış](docs/kart-merdiven-1.jpg)
+
+## Hareketli hali (emülatör kaydı)
 
 ![Emülatörden kayıt](docs/emulator.gif)
 
@@ -41,6 +49,8 @@ LED'ler son çarpmanın şiddetini gösterir. SW7 boş. Kırmızı tuşlara basm
 - `sw/`: sahneler ve çizim. `sw/fizik_model.c` devrenin bit-bit aynı C modeli.
 - `hw/sim/calistir.sh`: devreyi modelle karşılaştırır (verilator). `make -C sw TEST=1`: QEMU sürümü.
 - Derlemeden sonra ayrıntılar `prebuilt/cip_doluluk.txt` ve `prebuilt/zamanlama.txt` dosyalarına yazılır.
+
+Vivado 2024.1 ile XC7Z020'de ölçülen kullanım (83 MHz, zamanlama payı +1,7 ns): 4.287 LUT (%8), 2.496 yazmaç (%2), 8 DSP (%4).
 
 VGA ve HDMI çıkışı bu projede yok, ses de yok.
 
