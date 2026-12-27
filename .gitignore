@@ -1,0 +1,12 @@
+.uyum/
+derleme.log
+hw/vivado_proj/
+.Xil/
+*.jou
+*.log
+sw/build/
+sw/build-qemu/
+prebuilt/cop_adam.bit
+prebuilt/ps7_init.tcl
+prebuilt/cip_doluluk.txt
+prebuilt/zamanlama.txt
